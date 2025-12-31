@@ -1,0 +1,211 @@
+═══════════════════════════════════════════════════════════════
+   SUPA PICKS - VERCEL DEPLOYMENT COMMANDS
+═══════════════════════════════════════════════════════════════
+
+📋 COPY AND PASTE THESE COMMANDS IN ORDER
+
+═══════════════════════════════════════════════════════════════
+STEP 1: Install Vercel CLI
+═══════════════════════════════════════════════════════════════
+
+npm install -g vercel
+
+═══════════════════════════════════════════════════════════════
+STEP 2: Login to Vercel
+═══════════════════════════════════════════════════════════════
+
+vercel login
+
+(This will open your browser - create/login to Vercel account)
+
+═══════════════════════════════════════════════════════════════
+STEP 3: Navigate to Web App
+═══════════════════════════════════════════════════════════════
+
+cd C:\Users\Jerry\AndroidStudioProjects\WinPicks\winpicks-web
+
+═══════════════════════════════════════════════════════════════
+STEP 4: Test Build Locally (Optional)
+═══════════════════════════════════════════════════════════════
+
+npm run build
+
+(Fix any errors if they appear)
+
+═══════════════════════════════════════════════════════════════
+STEP 5: Deploy to Vercel
+═══════════════════════════════════════════════════════════════
+
+vercel --prod
+
+Answer the prompts:
+- Set up and deploy? → Y
+- Link to existing project? → N
+- Project name? → supa-picks (or your choice)
+- Directory? → ./ (press Enter)
+
+SAVE YOUR VERCEL URL! It will look like:
+https://supa-picks-xyz123.vercel.app
+
+═══════════════════════════════════════════════════════════════
+STEP 6: Generate NEXTAUTH_SECRET
+═══════════════════════════════════════════════════════════════
+
+In PowerShell:
+[Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))
+
+SAVE THE OUTPUT! You'll need it for Vercel.
+
+═══════════════════════════════════════════════════════════════
+STEP 7: Get Supabase Service Role Key
+═══════════════════════════════════════════════════════════════
+
+1. Go to: https://supabase.com
+2. Select project: dvrrgfrclkxoseioywek
+3. Settings → API
+4. Copy "service_role" key (secret)
+
+SAVE THIS KEY! You'll need it for Vercel.
+
+═══════════════════════════════════════════════════════════════
+STEP 8: Add Environment Variables in Vercel
+═══════════════════════════════════════════════════════════════
+
+Go to: https://vercel.com/dashboard
+Click your project → Settings → Environment Variables
+
+Add these 10 variables (click "Add New" for each):
+
+1. NEXT_PUBLIC_APP_URL
+   Value: [YOUR VERCEL URL from Step 5]
+   Environments: Production, Preview, Development
+
+2. NEXT_PUBLIC_APP_NAME
+   Value: Supa Picks
+   Environments: Production, Preview, Development
+
+3. NEXT_PUBLIC_SUPABASE_URL
+   Value: https://dvrrgfrclkxoseioywek.supabase.co
+   Environments: Production, Preview, Development
+
+4. NEXT_PUBLIC_SUPABASE_ANON_KEY
+   Value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2cnJnZnJjbGt4b3NlaW95d2VrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyNTcwNjgsImV4cCI6MjA4MTgzMzA2OH0.k9uz6MxPJLlIZznsWzR665D5IfFUNEIhXy3w8eCXzjc
+   Environments: Production, Preview, Development
+
+5. SUPABASE_SERVICE_ROLE_KEY
+   Value: [FROM STEP 7]
+   Environments: Production, Preview, Development
+
+6. NEXTAUTH_URL
+   Value: [YOUR VERCEL URL from Step 5 - same as #1]
+   Environments: Production, Preview, Development
+
+7. NEXTAUTH_SECRET
+   Value: [FROM STEP 6]
+   Environments: Production, Preview, Development
+
+8. GEMINI_API_KEY
+   Value: AIzaSyByck53qk39Ittw4ZBMFasSoROUPvYqzkE
+   Environments: Production, Preview, Development
+
+9. WINPICKS_INTERNAL_API_KEY
+   Value: 7d4lf7c7e210b981a7e5501d5b0067ecc27ac2b0952476a216292b6ed25e53eb
+   Environments: Production, Preview, Development
+
+10. NODE_ENV
+    Value: production
+    Environments: Production, Preview, Development
+
+════════════════════════════════════════════════════════════��══
+STEP 9: Redeploy with Environment Variables
+═══════════════════════════════════════════════════════════════
+
+vercel --prod
+
+════════════════════════════════════════��══════════════════════
+STEP 10: Test Your Deployment
+═══════════════════════════════════════════════════════════════
+
+Open your Vercel URL in browser:
+https://[your-project].vercel.app
+
+Test:
+- Landing page loads
+- Sign up works
+- Login works
+- View picks page
+
+═══════════════════════════════════════════════════════════════
+STEP 11: Update Android App
+═══════════════════════════════════════════════════════════════
+
+Edit: C:\Users\Jerry\AndroidStudioProjects\WinPicks\local.properties
+
+Change:
+WINPICKS_API_BASE_URL=http://10.0.0.165:3000
+
+To:
+WINPICKS_API_BASE_URL=https://[your-vercel-url]
+
+(Replace [your-vercel-url] with your actual Vercel URL)
+
+═══════════════════════════════════════════════════════════════
+✅ YOU'RE DONE!
+═══════════════════════════════════════════════════════════════
+
+Your app is now live at: https://[your-vercel-url]
+
+═══════════════════════════════════════════════════════════════
+🔧 USEFUL COMMANDS
+═══════════════════════════════════════════════════════════════
+
+View deployment logs:
+vercel logs
+
+List deployments:
+vercel ls
+
+Check who you're logged in as:
+vercel whoami
+
+View environment variables:
+vercel env ls
+
+Redeploy:
+vercel --prod
+
+═══════════════════════════════════════════════════════════════
+🚨 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Build fails:
+→ Run: npm run build
+→ Fix errors shown
+→ Redeploy: vercel --prod
+
+Environment variables not working:
+→ Check spelling in Vercel dashboard
+→ Verify all 10 variables are added
+→ Redeploy: vercel --prod
+
+Can't login to website:
+→ Verify NEXTAUTH_URL matches Vercel URL
+→ Verify NEXTAUTH_SECRET is set
+→ Check Supabase keys
+
+Android app can't connect:
+→ Verify WINPICKS_API_BASE_URL in local.properties
+→ Make sure URL is correct (no trailing slash)
+→ Rebuild Android app
+
+═══════════════════════════════════════════════════════════════
+📚 MORE HELP
+═══════════════════════════════════════════════════════════════
+
+Detailed guides:
+- START_HERE.md (beginner-friendly)
+- QUICK_DEPLOY.md (5-minute guide)
+- VERCEL_SETUP.md (complete guide)
+- VERCEL_CHECKLIST.md (step-by-step)
+
+═══════════════════════════════════════════════════════════════

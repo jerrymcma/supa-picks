@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════
+  SUPA PICKS - YOUR ENVIRONMENT VARIABLES
+  Copy these to Vercel Dashboard → Settings → Environment Variables
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT: Replace [YOUR-VERCEL-URL] with actual URL from deployment
+⚠️ IMPORTANT: Replace [YOUR-NEXTAUTH-SECRET] with output from PowerShell command
+
+PowerShell command to generate NEXTAUTH_SECRET:
+[Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))
+
+═══════════════════════════════════════════════════════════════
+
+1. NEXT_PUBLIC_APP_URL
+   Value: https://[YOUR-VERCEL-URL]
+   (e.g., https://supa-picks.vercel.app)
+
+2. NEXT_PUBLIC_APP_NAME
+   Value: Supa Picks
+
+3. NEXT_PUBLIC_SUPABASE_URL
+   Value: https://dvrrgfrclkxoseioywek.supabase.co
+
+4. NEXT_PUBLIC_SUPABASE_ANON_KEY
+   Value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2cnJnZnJjbGt4b3NlaW95d2VrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyNTcwNjgsImV4cCI6MjA4MTgzMzA2OH0.k9uz6MxPJLlIZznsWzR665D5IfFUNEIhXy3w8eCXzjc
+
+5. SUPABASE_SERVICE_ROLE_KEY
+   Value: sb_secret_D6lQJG91PUjluRuTt5FwBA_gtsfoCA9
+
+6. NEXTAUTH_URL
+   Value: https://[YOUR-VERCEL-URL]
+   (Same as NEXT_PUBLIC_APP_URL)
+
+7. NEXTAUTH_SECRET
+   Value: [YOUR-NEXTAUTH-SECRET]
+   (Run PowerShell command above to generate)
+
+8. GEMINI_API_KEY
+   Value: AIzaSyByck53qk39Ittw4ZBMFasSoROUPvYqzkE
+
+9. WINPICKS_INTERNAL_API_KEY
+   Value: 7d4lf7c7e210b981a7e5501d5b0067ecc27ac2b0952476a216292b6ed25e53eb
+
+10. NODE_ENV
+    Value: production
+
+═══════════════════════════════════════════════════════════════
+For each variable in Vercel dashboard:
+1. Click "Add New"
+2. Enter Name (e.g., NEXT_PUBLIC_APP_URL)
+3. Enter Value
+4. Select: Production ✓, Preview ✓, Development ✓
+5. Click "Save"
+═══════════════════════════════════════════════════════════════
+
+Optional (Stripe - add later when ready for payments):
+
+11. NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+    Value: pk_test_xxx or pk_live_xxx
+
+12. STRIPE_SECRET_KEY
+    Value: sk_test_xxx or sk_live_xxx
+
+13. STRIPE_WEBHOOK_SECRET
+    Value: whsec_xxx
+
+14. STRIPE_PRICE_ID_MONTHLY
+    Value: price_xxx
+
+15. STRIPE_PRICE_ID_YEARLY
+    Value: price_xxx
+
+═══════════════════════════════════════════════════════════════
